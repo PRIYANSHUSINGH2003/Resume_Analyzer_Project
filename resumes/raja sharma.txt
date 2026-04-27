@@ -1,0 +1,82 @@
+Name: Raja Sharma
+Email: raja.sharma@gmail.com
+
+Phone: +91 98765 43210
+Location: Delhi, India
+
+Career Objective
+
+Motivated and detail-oriented Computer Science graduate seeking a Software Developer role where I can use my programming, problem-solving, and machine learning skills to build scalable and user-friendly applications.
+
+Education
+
+B.Tech – Computer Science Engineering
+Delhi Technical University, 2021 – 2025
+CGPA: 8.6/10
+
+Technical Skills
+
+Programming Languages
+
+Python
+Java
+JavaScript
+SQL
+
+Web Development
+
+React.js
+Next.js
+HTML, CSS, Bootstrap
+
+Database
+
+MongoDB
+MySQL
+
+Other Skills
+
+Machine Learning
+Data Analysis
+REST API Development
+Git & GitHub
+Projects
+1️⃣ AI Resume Screening System
+Developed a Python based AI tool to rank resumes automatically.
+Implemented skill matching and scoring algorithm.
+Built GUI dashboard using CustomTkinter.
+
+Tech: Python, NLP, Tkinter
+
+2️⃣ E-Commerce Website
+Created a full-stack shopping website with login and payment features.
+Implemented product search and cart system.
+
+Tech: React, Node.js, MongoDB
+
+3️⃣ Student Performance Predictor
+Built a machine learning model to predict student performance.
+Used data analysis and visualization techniques.
+
+Tech: Python, Pandas, Scikit-Learn
+
+Internship Experience
+
+Software Developer Intern – TechSolutions Pvt Ltd
+June 2024 – Aug 2024
+
+Developed REST APIs using Python Flask.
+Improved database performance by 30%.
+Worked in Agile team environment.
+Certifications
+Machine Learning – Coursera
+Data Analysis with Python – IBM
+Full Stack Web Development – Udemy
+Soft Skills
+Communication
+Teamwork
+Problem Solving
+Time Management
+Languages
+English (Professional)
+Hindi (Native)

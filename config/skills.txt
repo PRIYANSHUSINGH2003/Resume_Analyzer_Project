@@ -1,0 +1,13 @@
+python,20
+java,15
+machine learning,25
+sql,15
+data analysis,20
+projects,10
+experience,10
+communication,5
+react,10
+node,10
+mongodb,10
+express,10
+nextjs,20

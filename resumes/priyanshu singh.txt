@@ -1,0 +1,16 @@
+Priyanshu Singh
+MCA Computer Science Graduate
+
+Skills:
+Python, SQL, Machine Learning, Data Analysis, React.Js, NextJs, Mongodb, ExpressJs, Communication
+
+Projects:
+Built a student management system using Python.
+Created a machine learning model for house price prediction.
+
+Experience:
+6 months internship as Full Stack developer.
+Worked on real world datasets and reporting.
+
+Achievements:
+Good problem solving and teamwork skills.
