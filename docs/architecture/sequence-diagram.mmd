@@ -1,0 +1,34 @@
+sequenceDiagram
+    actor Reviewer
+    participant Browser as Browser Client
+    participant API as FastAPI Controller
+    participant Factory as ParserFactory
+    participant Parser as TXT/PDF/DOCX Parser
+    participant ResumeRepo as Resume Repository
+    participant DB as PostgreSQL
+    participant Analyzer as Analysis Service
+    participant Events as Observer EventBus
+
+    Reviewer->>Browser: Select file and upload
+    Browser->>API: POST /api/v1/resumes (multipart)
+    API->>API: Validate name, extension, MIME, size and signature
+    API->>Factory: create(filename)
+    Factory-->>API: Parser implementation
+    API->>Parser: parse(bytes)
+    Parser-->>API: extracted text
+    API->>ResumeRepo: create(metadata, text hash, extracted text)
+    ResumeRepo->>DB: INSERT resume
+    DB-->>ResumeRepo: resume id
+    ResumeRepo-->>API: Resume metadata
+    API-->>Browser: 201 Created
+    Reviewer->>Browser: Run analysis
+    Browser->>API: POST /api/v1/analyses {resume_id}
+    API->>ResumeRepo: get(resume_id)
+    ResumeRepo->>DB: SELECT resume
+    DB-->>ResumeRepo: stored resume
+    API->>Analyzer: analyze(extracted text)
+    Analyzer-->>API: score + matched/missing evidence
+    API->>DB: INSERT analysis
+    API->>Events: publish analysis.completed (ids + score only)
+    Events-->>API: observer logs aggregate event
+    API-->>Browser: 201 AnalysisOut

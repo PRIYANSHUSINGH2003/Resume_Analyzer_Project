@@ -1,0 +1,59 @@
+classDiagram
+    class Settings {
+      -Settings _instance
+      +database_url: str
+      +max_upload_bytes: int
+      +skills_file: str
+      +get_settings() Settings
+    }
+    class ResumeController {
+      +router() APIRouter
+      +upload_resume()
+      +list_resumes()
+      +delete_resume()
+    }
+    class AnalysisController {
+      +router() APIRouter
+      +create_analysis()
+      +list_analyses()
+      +get_analysis()
+    }
+    class ResumeRepository {
+      +create()
+      +get()
+      +list()
+      +delete()
+    }
+    class AnalysisRepository {
+      +create()
+      +get()
+      +list()
+    }
+    class ParserFactory {
+      +create(filename) ResumeParser
+    }
+    class ResumeParser {
+      <<interface>>
+      +parse(content) str
+    }
+    class TextParser
+    class PdfParser
+    class DocxParser
+    class AnalysisService {
+      +analyze(resume_text) dict
+    }
+    class EventBus {
+      +subscribe(event, observer)
+      +publish(event, payload)
+    }
+    ResumeController --> ResumeRepository
+    ResumeController --> ParserFactory
+    ParserFactory --> ResumeParser
+    ResumeParser <|.. TextParser
+    ResumeParser <|.. PdfParser
+    ResumeParser <|.. DocxParser
+    AnalysisController --> ResumeRepository
+    AnalysisController --> AnalysisRepository
+    AnalysisController --> AnalysisService
+    AnalysisController --> EventBus
+    Settings ..> AnalysisService
