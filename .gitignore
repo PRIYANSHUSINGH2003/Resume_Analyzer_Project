@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local app data and secrets
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+resume_analyzer.db
+
+# User uploads and generated reports
+resumes/*
+!resumes/.gitkeep
+output/*
+!output/.gitkeep
+
+# Packaging/build output
+build/
+dist/
+*.spec.bak
+src/build/
+src/dist/
+*.exe
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+erDiagram
+    RESUME ||--o{ ANALYSIS : has
+    RESUME {
+      int id PK
+      string original_filename
+      string file_type
+      string sha256
+      text extracted_text
+      datetime created_at
+    }
+    ANALYSIS {
+      int id PK
+      int resume_id FK
+      int coverage_score
+      json matched_skills
+      json missing_skills
+      datetime created_at
+    }

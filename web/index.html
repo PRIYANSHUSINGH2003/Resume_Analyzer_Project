@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A transparent resume keyword coverage tool for structured human review.">
+  <title>Resume Analyzer · Review Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="brand-mark">R</span><span>Resume<span class="brand-light">Lab</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <a class="nav-item active" href="#top"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#upload"><span>↥</span> Add resume</a>
+      <a class="nav-item" href="#history"><span>◷</span> Analysis history</a>
+      <div class="sidebar-note"><span class="note-dot"></span><div><strong>Human review first</strong><small>Scores show keyword coverage only.</small></div></div>
+      <div class="sidebar-footer">ENGINEERING DEMO <span>v1.0</span></div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar"><div><p class="eyebrow">RECRUITMENT WORKSPACE</p><h1>Resume review</h1></div><div class="topbar-right"><span class="connection"><i></i> API workspace</span><a class="docs-link" href="/docs" target="_blank" rel="noreferrer">API docs ↗</a></div></header>
+
+      <section class="intro-row"><div><h2>Make the first review more structured.</h2><p>Upload a resume, inspect detected skills, and keep the evidence visible.</p></div><div class="intro-chip">DETERMINISTIC ANALYSIS</div></section>
+
+      <section class="stats-grid" aria-label="Workspace summary">
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon indigo">▤</span><span class="stat-caption">STORED RESUMES</span></div><strong id="resume-count">—</strong><small>Documents in this workspace</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon teal">◌</span><span class="stat-caption">ANALYSES RUN</span></div><strong id="analysis-count">—</strong><small>Completed coverage reviews</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon amber">◎</span><span class="stat-caption">LATEST COVERAGE</span></div><strong id="latest-score">—</strong><small>Keyword coverage, not a hiring score</small></article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel upload-panel" id="upload">
+          <div class="panel-heading"><div><p class="eyebrow">STEP 01</p><h3>Add a resume</h3></div><span class="step-badge">UPLOAD</span></div>
+          <form id="upload-form">
+            <label class="drop-zone" for="resume-file"><span class="upload-icon">↑</span><strong>Choose a resume file</strong><small>PDF, DOCX or TXT · up to 5 MB</small><span class="file-name" id="file-name">No file selected</span></label>
+            <input id="resume-file" name="file" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" required>
+            <button class="primary-button" type="submit">Upload resume <span>→</span></button>
+          </form>
+          <p class="privacy-note">Files are parsed in memory. Extracted text is stored in the database until the resume is deleted.</p>
+        </article>
+
+        <article class="panel run-panel">
+          <div class="panel-heading"><div><p class="eyebrow">STEP 02</p><h3>Run a review</h3></div><span class="step-badge muted">ANALYZE</span></div>
+          <label class="field-label" for="resume-select">Select a stored resume</label>
+          <select id="resume-select"><option value="">Upload a resume first</option></select>
+          <button class="secondary-button" id="analyze-button" type="button" disabled>Analyze selected resume <span>→</span></button>
+          <div class="status-line" id="status-line" role="status">Waiting for a resume upload.</div>
+          <div class="method-note"><strong>How the score works</strong><p>Matched skill weights ÷ all configured skill weights × 100. Every result includes matched and missing terms so it can be checked.</p></div>
+        </article>
+      </section>
+
+      <section class="panel result-panel" id="latest-result" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">LATEST RESULT</p><h3 id="result-title">Coverage review</h3></div><span class="step-badge">EVIDENCE</span></div>
+        <div class="result-summary"><div class="score-ring" id="score-ring"><div><strong id="result-score">0</strong><small>% coverage</small></div></div><div class="result-copy"><h4>Keyword coverage</h4><p>This is a configurable keyword match summary. It does not assess skill depth, experience quality, context, or suitability.</p><span class="result-disclaimer">Use as a review aid only. Do not auto-reject applicants.</span></div></div>
+        <div class="skills-grid"><div><h4>Detected skills <span id="matched-count">0</span></h4><div class="skill-list" id="matched-skills"></div></div><div><h4>Not detected <span id="missing-count">0</span></h4><div class="skill-list" id="missing-skills"></div></div></div>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading"><div><p class="eyebrow">WORKSPACE RECORDS</p><h3>Recent analysis</h3></div><button class="text-button" id="refresh-button" type="button">Refresh ↻</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ANALYSIS</th><th>RESUME ID</th><th>COVERAGE</th><th>CREATED</th></tr></thead><tbody id="history-body"><tr><td colspan="4" class="empty-cell">No analysis records yet.</td></tr></tbody></table></div>
+      </section>
+      <footer class="footer-note">ResumeLab · Explainable keyword coverage · Human judgement remains essential</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
